@@ -2,15 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Study Library | Markdown Note Viewer</title>
   <meta name="theme-color" content="#0d1117" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" />
+  <link rel="preload" href="./fonts/Hind%20Siliguri%20Regular.woff2" as="font" type="font/woff2" crossorigin />
 
   <script>
     // 1. BASIC CONFIGURATION (Often Changed)
@@ -120,10 +118,10 @@
     };
   </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" defer></script>
+  <script src="./vendor/marked.umd.js" defer></script>
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css'" />
+  <script src="./vendor/katex/katex.min.js" defer></script>
+  <script src="./vendor/katex/auto-render.min.js" defer></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/fonts.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/tikzjax.min.js" defer></script>
 
@@ -453,7 +451,8 @@
     .tikz-stage > * { max-width: 100%; min-width: 0; }
     .tikz-stage svg:not(.animate-spin) { max-width: 100% !important; height: auto !important; display: block; margin: 0 auto; cursor: zoom-in; }
     .markdown-body > svg:not(.ic):not(.animate-spin) { max-width: 100% !important; height: auto !important; display: block; margin: 1.5em auto; }
-    #lightboxSvgContainer svg { display: block; width: min(88vw, 980px); max-height: 78dvh; height: auto; overflow: visible !important; }
+    #lightboxSvgContainer { max-width: 94vw; max-height: 82dvh; overflow: auto; touch-action: pan-x pan-y pinch-zoom; overscroll-behavior: contain; }
+    #lightboxSvgContainer svg { display: block; width: min(max(88vw, 720px), 980px); height: auto; overflow: visible !important; }
     #lightboxStage > :not(.hidden) { margin: auto; }
 
     .markdown-body img { max-width: 100% !important; height: auto !important; border-radius: .5rem; margin: 1.75em auto; display: block; }
@@ -463,7 +462,6 @@
     .markdown-body th { background: #e2e8f0; font-weight: 600; color: #0f172a; }
     .dark .markdown-body :is(th, td) { border-bottom-color: #1e2532; }
     .dark .markdown-body th { background: #18202c; color: #f1f5f9; }
-    .markdown-body td .katex { font-size: clamp(.5em, 2.5vw, 1em); }
     .markdown-body .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .35em 0; margin: .85em 0; -webkit-overflow-scrolling: touch; }
     .markdown-body .katex .mtable { border-collapse: separate !important; border-spacing: 0 var(--math-spacing) !important; }
 
@@ -562,6 +560,14 @@
       #printWatermark .wm-row.wm-row-offset { transform: translateX(var(--wm-offset-x, 150px)); }
       #printWatermark .wm-stamp { display: inline-block; white-space: nowrap; line-height: 1; color: var(--wm-color, rgba(0, 0, 0, .08)) !important; font-family: var(--wm-font-family, system-ui, sans-serif); font-size: var(--wm-font-size, 16px); font-weight: var(--wm-font-weight, 700); letter-spacing: var(--wm-letter-spacing, .5px); }
     }
+  
+    html { color-scheme: light; } html.dark { color-scheme: dark; }
+    html:lang(bn) .markdown-body, html:lang(bn) .markdown-body :is(h1, h2, h3, h4, h5, h6) { letter-spacing: 0; }
+    .ui-bar { padding-top: env(safe-area-inset-top, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+    #studyToolbar { position: sticky; top: calc(54px + env(safe-area-inset-top, 0px)); z-index: 30; padding-top: .5rem; background: #fff; }
+    html.dark #studyToolbar { background: #0d1117; }
+    @media (min-width: 640px) { #studyToolbar { top: calc(58px + env(safe-area-inset-top, 0px)); } }
+    .heading-toggle { min-width: 36px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; }
   </style>
 </head>
 <body class="min-h-[100dvh] flex flex-col selection:bg-blue-600 selection:text-white relative z-0">
@@ -960,7 +966,7 @@
       "Physics-1st": ["P-1.02 Vector", "P-1.03 Kinematics", "P-1.04 Newtonian Mechanics", "P-1.05 Work-Power-Energy", "P-1.06 Gravitation and Gravity", "P-1.07 Structural Properties of Matter", "P-1.08 Periodic Motion", "P-1.10 Ideal Gas"],
       "Physics-2nd": ["P-2.01 Thermodynamics", "P-2.02 Static Electricity", "P-2.03 Current Electricity", "P-2.04 Magnetic Effect of Current", "P-2.06 Geometrical Optics", "P-2.07 Physical Optics", "P-2.08 Modern Physics", "P-2.09 Nuclear Model", "P-2.10 Semiconductor"],
       "Math-1st": ["M-1.01 Matrix", "M-1.03 Straight Line", "M-1.04 Circle", "M-1.07 Trigonometry", "M-1.09 Differential Calculus", "M-1.10 Integral Calculus"],
-      "Math-2nd": ["M-2.03 Complex Number", "M-2.04 Polinomials and Polinomial Equation", "M-2.06 Conics", "M-2.07 Inverse Trigonometry", "M-2.10 Probability and Statistics"],
+      "Math-2nd": ["M-2.03 Complex Number", "M-2.04 Polynomials and Polynomial Equation", "M-2.06 Conics", "M-2.07 Inverse Trigonometry", "M-2.10 Probability and Statistics"],
       "Chemistry-1st": ["C-1.02 Qualitative Chemistry", "C-1.03 Periodic Properties of Elements and Chemical Bonding", "C-1.04 Chemical Changes", "C-1.05 Vocational Chemistry"],
       "Chemistry-2nd": ["C-2.01 Environmental Chemistry", "C-2.02 Organic Chemistry", "C-2.03 Stoichiometric Chemistry", "C-2.04 Electro Chemistry"],
     };
@@ -1515,7 +1521,17 @@
     // =========================================================================
     // Theme, Font Size, Width & Language Controls
     // =========================================================================
-    const applyThemeClass = (dark) => { htmlEl.classList.toggle("dark", dark); htmlEl.classList.toggle("light", !dark); };
+    const loadLib = (src) => new Promise((done) => { const s = document.createElement("script"); s.src = src; s.onload = s.onerror = done; document.head.appendChild(s); });
+    const libsReady = (document.readyState === "loading" ? new Promise((r) => document.addEventListener("DOMContentLoaded", r, { once: true })) : Promise.resolve()).then(async () => {
+      if (!window.marked) await loadLib("https://cdn.jsdelivr.net/npm/marked@18.4.2/lib/marked.umd.js");
+      if (!window.katex) await loadLib("https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js");
+      if (!window.renderMathInElement) await loadLib("https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js");
+    });
+    const applyThemeClass = (dark) => {
+      htmlEl.classList.toggle("dark", dark); htmlEl.classList.toggle("light", !dark);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0d1117" : "#ffffff");
+    };
+    applyThemeClass(htmlEl.classList.contains("dark"));
     const toggleThemeAction = () => {
       const next = !htmlEl.classList.contains("dark");
       applyThemeClass(next);
@@ -1643,6 +1659,7 @@
       renderPrintWatermark();
     }
     function waitForPendingTikz(maxWaitMs = Math.min(A.TIKZ_RENDER_TIMEOUT, 6000)) {
+      forceMountTikz();
       const pending = [...$$("#content .tikz-stage .tikz-loader")].filter((l) => {
         const st = l.closest(".tikz-stage");
         return st?.dataset.tikzMounted === "true" && st?.dataset.tikzFailed !== "true";
@@ -2099,6 +2116,7 @@
         if (st.dataset.tikzMounted === "true" || (onlyVisible && st.closest(".callout-content.hidden"))) return;
         const parsed = tikzBlocks[Number(st.dataset.tikzIndex)];
         if (!parsed) return;
+        const mount = () => {
         st.dataset.tikzMounted = "true";
         st.dataset.tikzPending = "false";
         const sc = document.createElement("script");
@@ -2115,8 +2133,17 @@
             loader.innerHTML = '<span class="text-red-700 dark:text-red-400 font-medium">Diagram timed out or failed to compile.</span>';
           }
         }, A.TIKZ_RENDER_TIMEOUT);
+        };
+        if (!tikzIO) return mount();
+        if (st.dataset.tikzWatch) return;
+        st.dataset.tikzWatch = "1";
+        tikzMounts.set(st, mount);
+        tikzIO.observe(st);
       });
     }
+    const tikzMounts = new WeakMap();
+    const tikzIO = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { tikzIO.unobserve(e.target); tikzMounts.get(e.target)?.(); } }), { rootMargin: "600px 0px" }) : null;
+    function forceMountTikz() { $$('.tikz-stage[data-tikz-watch="1"]:not([data-tikz-mounted="true"])').forEach((st) => { tikzIO?.unobserve(st); tikzMounts.get(st)?.(); }); }
 
     function buildTikzCards(root) {
       if (!A.ENABLE_TIKZ_RENDERING) return;
@@ -2201,12 +2228,14 @@
     // Markdown Preprocessing & Enhancements
     // =========================================================================
     function findCurriculumTarget(rawTarget) {
-      const target = (rawTarget || "").trim().toLowerCase();
+      const target = (rawTarget || "").split("#")[0].trim().toLowerCase();
       if (!target) return null;
-      for (const [subj, list] of Object.entries(CURRICULUM)) {
-        const hit = list.find((c) => c.toLowerCase().includes(target));
-        if (hit) return { subject: subj, chapter: hit };
-      }
+      const names = (c) => { const l = c.toLowerCase(); return [l, l.split(" ")[0], l.replace(/^\S+\s+/, "")]; };
+      for (const test of [(c) => names(c).includes(target), (c) => c.toLowerCase().includes(target)])
+        for (const [subj, list] of Object.entries(CURRICULUM)) {
+          const hit = list.find(test);
+          if (hit) return { subject: subj, chapter: hit };
+        }
       return null;
     }
 
@@ -2380,9 +2409,9 @@
         btn.setAttribute("aria-expanded", "true");
         btn.innerHTML = '<svg class="ic w-3.5 h-3.5" aria-hidden="true"><use href="#i-chev-r"/></svg>';
         h.append(btn);
-        h.title = "Collapse or expand section";
-        h.addEventListener("click", (e) => {
-          if (e.target.closest("a")) return;
+        btn.setAttribute("aria-label", "Collapse or expand section");
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
           const col = h.classList.toggle("collapsed");
           btn.style.transform = col ? "rotate(0deg)" : "rotate(90deg)";
           btn.setAttribute("aria-expanded", String(!col));
@@ -2639,6 +2668,7 @@
           $("errorMessage").innerHTML = `<strong>Local note file not found for ${escHtml(chapter)}.</strong> Showing the built-in sample note instead.`;
         }
 
+        await libsReady;
         let html = marked.parse(preProcessObsidian(res.text), { breaks: true });
         html = html.replace(/@@MATHBLOCK(\d+)@@/g, (_, i) => mathBlocks[i]);
         const work = document.createElement("div");
@@ -2728,7 +2758,7 @@
         isRestoringScroll = false;
         console.error("Rendering error:", err);
         errBox.classList.remove("hidden");
-        $("errorMessage").textContent = "Could not render this chapter. Check your file path or retry loading.";
+        $("errorMessage").textContent = "Could not render this chapter" + (err && err.message ? " (" + err.message + ")" : "") + ". Check your file path or retry loading.";
         contentBody.innerHTML = '<p class="text-slate-600 dark:text-slate-400">Unable to display this note right now.</p>';
         $("toc").innerHTML = "";
       }
@@ -2785,7 +2815,7 @@
     // =========================================================================
     // Initialization & Global Events
     // =========================================================================
-    document.addEventListener("DOMContentLoaded", () => {
+    (() => {
       if (APP_CONFIG.SITE_TITLE) $("libraryTitle").textContent = APP_CONFIG.SITE_TITLE;
       if (APP_CONFIG.SITE_SUBTITLE) $("librarySubtitle").textContent = APP_CONFIG.SITE_SUBTITLE;
       initPwa();
@@ -2951,7 +2981,7 @@
         else if (e.key === "ArrowLeft" && reading && !$("prevChapterBtn")?.disabled) $("prevChapterBtn")?.click();
         else if (e.key === "ArrowRight" && reading && !$("nextChapterBtn")?.disabled) $("nextChapterBtn")?.click();
       });
-    });
+    })();
   </script>
 </body>
 </html>
